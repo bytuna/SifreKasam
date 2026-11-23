@@ -1,0 +1,5 @@
+-keep class org.bouncycastle.** { *; }
+-dontwarn org.bouncycastle.**
+-keepattributes *Annotation*, InnerClasses
+-keepclassmembers class com.bytuna.sifrekasam.model.** { *; }
+-keepclassmembers class com.bytuna.sifrekasam.crypto.** { *; }

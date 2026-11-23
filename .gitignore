@@ -1,0 +1,23 @@
+# Gradle & Build
+.gradle/
+**/build/
+!releases/*.apk
+
+# IDE & Yerel Ayarlar
+.idea/
+*.iml
+.kotlin/
+local.properties
+*.hprof
+*.log
+
+# Hassas Kasa / Yedek / İmza Dosyaları
+*.skv
+*.csv
+*.jks
+*.keystore
+device.id
+
+# İşletim Sistemi
+.DS_Store
+Thumbs.db
