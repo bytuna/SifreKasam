@@ -65,6 +65,7 @@ fun VaultHomeScreen(
                 entry.title.lowercase().contains(q) ||
                 entry.url.lowercase().contains(q) ||
                 entry.username.lowercase().contains(q) ||
+                entry.email.lowercase().contains(q) ||
                 entry.bankName.lowercase().contains(q) ||
                 entry.iban.lowercase().contains(q)
             catMatch && queryMatch
@@ -211,6 +212,11 @@ fun VaultHomeScreen(
                             onCopyPrimary = {
                                 val (lbl, valStr) = when (entry.category) {
                                     EntryCategory.WEBSITE -> "Kullanıcı Adı" to entry.username
+                                    EntryCategory.SOCIAL -> if (entry.username.isNotBlank()) {
+                                        "Kullanıcı Adı" to entry.username
+                                    } else {
+                                        "E-posta" to entry.email
+                                    }
                                     EntryCategory.BANK -> "IBAN" to entry.iban.ifBlank { entry.customerNo }
                                     EntryCategory.CARD -> "Kart No" to entry.cardNumber
                                     EntryCategory.NOTE -> "Not" to entry.notes
@@ -373,6 +379,11 @@ private fun VaultEntryCard(
     val (icon, tint) = categoryVisual(entry.category)
     val subtitle = when (entry.category) {
         EntryCategory.WEBSITE -> entry.username.ifBlank { entry.url }.ifBlank { "Web Kaydı" }
+        EntryCategory.SOCIAL -> listOf(entry.username, entry.email)
+            .filter { it.isNotBlank() }
+            .joinToString(" • ")
+            .ifBlank { entry.url }
+            .ifBlank { "Sosyal Medya" }
         EntryCategory.BANK -> entry.bankName.ifBlank { entry.iban }.ifBlank { "Banka Hesabı" }
         EntryCategory.CARD -> {
             val clean = entry.cardNumber.replace("\\s+".toRegex(), "")
@@ -448,6 +459,7 @@ private fun VaultEntryCard(
 
 private fun categoryVisual(category: EntryCategory): Pair<ImageVector, Color> = when (category) {
     EntryCategory.WEBSITE -> Icons.Default.Language to Color(0xFF38BDF8)
+    EntryCategory.SOCIAL -> Icons.Default.Share to Color(0xFFF43F5E)
     EntryCategory.BANK -> Icons.Default.AccountBalance to Color(0xFF22C55E)
     EntryCategory.CARD -> Icons.Default.CreditCard to Color(0xFFE5B84B)
     EntryCategory.NOTE -> Icons.Default.Description to Color(0xFFA78BFA)

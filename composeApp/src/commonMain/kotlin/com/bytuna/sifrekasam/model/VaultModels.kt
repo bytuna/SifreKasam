@@ -5,6 +5,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 enum class EntryCategory(val displayName: String) {
     WEBSITE("Web & Link"),
+    SOCIAL("Sosyal Medya"),
     BANK("Banka Hesabı"),
     CARD("Kart & PIN"),
     NOTE("Gizli Not")
@@ -17,6 +18,7 @@ data class VaultEntry(
     val title: String,
     val url: String = "",
     val username: String = "",
+    val email: String = "",
     val password: String = "",
     val bankName: String = "",
     val iban: String = "",
@@ -57,6 +59,16 @@ data class VaultEntry(
                     sigs.add("WEB|$rawHost|$normUser")
                 } else if (rawHost.isNotEmpty()) {
                     sigs.add("WEB_HOST|$rawHost")
+                }
+            }
+            EntryCategory.SOCIAL -> {
+                val normUser = username.trim().lowercase()
+                val normEmail = email.trim().lowercase()
+                if (normTitle.isNotEmpty() && normUser.isNotEmpty()) {
+                    sigs.add("SOCIAL_USER|$normTitle|$normUser")
+                }
+                if (normTitle.isNotEmpty() && normEmail.isNotEmpty()) {
+                    sigs.add("SOCIAL_MAIL|$normTitle|$normEmail")
                 }
             }
             EntryCategory.BANK -> {

@@ -1,5 +1,6 @@
 package com.bytuna.sifrekasam.ui.detail
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -43,6 +44,7 @@ fun EntryEditorDialog(
     var title by remember { mutableStateOf(initialEntry?.title ?: "") }
     var url by remember { mutableStateOf(initialEntry?.url ?: "") }
     var username by remember { mutableStateOf(initialEntry?.username ?: "") }
+    var email by remember { mutableStateOf(initialEntry?.email ?: "") }
     var password by remember { mutableStateOf(initialEntry?.password ?: "") }
     var bankName by remember { mutableStateOf(initialEntry?.bankName ?: "") }
     var iban by remember {
@@ -98,16 +100,23 @@ fun EntryEditorDialog(
                 Spacer(Modifier.height(8.dp))
 
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     EntryCategory.entries.forEach { cat ->
+                        val chipLabel = if (cat == EntryCategory.SOCIAL) {
+                            cat.displayName
+                        } else {
+                            cat.displayName.substringBefore(" ")
+                        }
                         FilterChip(
                             selected = category == cat,
                             onClick = { category = cat },
                             label = {
                                 Text(
-                                    text = cat.displayName.substringBefore(" "),
+                                    text = chipLabel,
                                     style = MaterialTheme.typography.labelSmall
                                 )
                             }
@@ -157,6 +166,42 @@ fun EntryEditorDialog(
                                 showSecret = showSecret,
                                 onToggleSecret = { showSecret = !showSecret },
                                 onGenerate = { password = PasswordGenerator.generate() }
+                            )
+                        }
+
+                        EntryCategory.SOCIAL -> {
+                            OutlinedTextField(
+                                value = username,
+                                onValueChange = { username = it },
+                                label = { Text("Kullanıcı Adı (Örn: @kullaniciadi)") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(12.dp)
+                            )
+                            OutlinedTextField(
+                                value = email,
+                                onValueChange = { email = it },
+                                label = { Text("E-posta Adresi") },
+                                singleLine = true,
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(12.dp)
+                            )
+                            SecretPasswordField(
+                                value = password,
+                                onValueChange = { password = it },
+                                label = "Şifre",
+                                showSecret = showSecret,
+                                onToggleSecret = { showSecret = !showSecret },
+                                onGenerate = { password = PasswordGenerator.generate() }
+                            )
+                            OutlinedTextField(
+                                value = url,
+                                onValueChange = { url = it },
+                                label = { Text("Profil / Giriş Linki (İsteğe Bağlı)") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(12.dp)
                             )
                         }
 
@@ -331,6 +376,7 @@ fun EntryEditorDialog(
                                     title = title.trim(),
                                     url = url.trim(),
                                     username = username.trim(),
+                                    email = email.trim(),
                                     password = password,
                                     bankName = bankName.trim(),
                                     iban = if (iban == "TR") "" else iban.trim(),
