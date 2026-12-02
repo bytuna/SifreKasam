@@ -129,4 +129,19 @@ actual object PlatformSecurity {
         }
         ctx().startActivity(intent)
     }
+
+    actual fun openAppOrUrl(packageNames: List<String>, fallbackUrl: String) {
+        val pm = ctx().packageManager
+        for (pkg in packageNames) {
+            val launchIntent = pm.getLaunchIntentForPackage(pkg)
+            if (launchIntent != null) {
+                launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                ctx().startActivity(launchIntent)
+                return
+            }
+        }
+        if (fallbackUrl.isNotBlank()) {
+            openUrlSafely(fallbackUrl)
+        }
+    }
 }

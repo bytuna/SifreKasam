@@ -142,6 +142,12 @@ actual object PlatformSecurity {
         }
     }
 
+    actual fun openAppOrUrl(packageNames: List<String>, fallbackUrl: String) {
+        if (fallbackUrl.isNotBlank()) {
+            openUrlSafely(fallbackUrl)
+        }
+    }
+
     /**
      * Windows penceresini ekran görüntüsü ve ekran kaydı yazılımlarından gizler.
      */

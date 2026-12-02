@@ -10,6 +10,48 @@
 
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
+    <!-- Android 11+ yüklü banka ve sosyal medya uygulamalarını başlatmak için paket sorguları -->
+    <queries>
+        <package android:name="com.garanti.cepsubesi" />
+        <package android:name="com.ziraat.ziraatmobil" />
+        <package android:name="com.pozitron.iscep" />
+        <package android:name="com.pozitif.isbankasi" />
+        <package android:name="com.ykb.android" />
+        <package android:name="com.akbank.android.apps.akbank_direkt" />
+        <package android:name="com.tmobtech.halkbank" />
+        <package android:name="com.vakifbank.mobile" />
+        <package android:name="com.qnbfinansbank.gsbanking" />
+        <package android:name="com.finansbank.mobile.cepsube" />
+        <package android:name="com.finansbank.enpara" />
+        <package android:name="com.intertech.mobilemoneytransfer.activity" />
+        <package android:name="com.denizbank.mobildeniz" />
+        <package android:name="com.teb" />
+        <package android:name="com.kuveytturk.mobil" />
+        <package android:name="com.albarakaturk.mobil" />
+        <package android:name="com.turkiyefinans.mobil" />
+        <package android:name="com.mobillium.papara" />
+        <package android:name="com.instagram.android" />
+        <package android:name="com.twitter.android" />
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.facebook.katana" />
+        <package android:name="com.linkedin.android" />
+        <package android:name="com.zhiliaoapp.musically" />
+        <package android:name="com.whatsapp" />
+        <package android:name="org.telegram.messenger" />
+        <package android:name="com.discord" />
+        <package android:name="com.google.android.gm" />
+        <package android:name="com.github.android" />
+        <package android:name="com.microsoft.office.outlook" />
+        <package android:name="com.netflix.mediaclient" />
+        <package android:name="com.spotify.music" />
+        <package android:name="com.valvesoftware.android.steam.community" />
+        <package android:name="com.amazon.mShop.android.shopping" />
+        <package android:name="tr.gov.turkiye.edevlet.kapisi" />
+        <package android:name="trendyol.com" />
+        <package android:name="com.pozitron.hepsiburada" />
+        <package android:name="com.sahibinden" />
+    </queries>
+
     <application
         android:allowBackup="false"
         android:fullBackupContent="false"

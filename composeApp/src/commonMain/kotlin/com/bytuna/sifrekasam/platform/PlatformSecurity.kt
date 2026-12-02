@@ -9,4 +9,5 @@ expect object PlatformSecurity {
     fun getOrCreateDeviceId(): String
     fun getLocalIpAddresses(): List<String>
     fun openUrlSafely(url: String)
+    fun openAppOrUrl(packageNames: List<String>, fallbackUrl: String)
 }

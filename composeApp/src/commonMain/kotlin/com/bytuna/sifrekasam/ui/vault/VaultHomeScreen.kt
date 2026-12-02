@@ -26,6 +26,8 @@ import com.bytuna.sifrekasam.model.EntryCategory
 import com.bytuna.sifrekasam.model.VaultEntry
 import com.bytuna.sifrekasam.platform.PlatformBackHandler
 import com.bytuna.sifrekasam.platform.PlatformSecurity
+import com.bytuna.sifrekasam.ui.components.BrandAvatar
+import com.bytuna.sifrekasam.ui.components.BrandIconCatalog
 import com.bytuna.sifrekasam.ui.components.KasaLogo
 import com.bytuna.sifrekasam.ui.detail.EntryEditorDialog
 import com.bytuna.sifrekasam.ui.theme.KasaColors
@@ -231,7 +233,12 @@ fun VaultHomeScreen(
                                 copyWithNotice(lbl, sec)
                             },
                             onOpenUrl = {
-                                if (entry.url.isNotBlank()) PlatformSecurity.openUrlSafely(entry.url)
+                                val brand = BrandIconCatalog.resolve(entry)
+                                val targetUrl = entry.url.ifBlank { brand?.fallbackUrl.orEmpty() }
+                                PlatformSecurity.openAppOrUrl(
+                                    packageNames = brand?.androidPackages ?: emptyList(),
+                                    fallbackUrl = targetUrl
+                                )
                             }
                         )
                     }
@@ -377,6 +384,8 @@ private fun VaultEntryCard(
     onOpenUrl: () -> Unit
 ) {
     val (icon, tint) = categoryVisual(entry.category)
+    val brand = BrandIconCatalog.resolve(entry)
+    val canOpen = entry.url.isNotBlank() || brand != null
     val subtitle = when (entry.category) {
         EntryCategory.WEBSITE -> entry.username.ifBlank { entry.url }.ifBlank { "Web Kaydı" }
         EntryCategory.SOCIAL -> listOf(entry.username, entry.email)
@@ -402,15 +411,11 @@ private fun VaultEntryCard(
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier
-                .size(44.dp)
-                .clip(CircleShape)
-                .background(tint.copy(alpha = 0.15f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(icon, contentDescription = null, tint = tint)
-        }
+        BrandAvatar(
+            entry = entry,
+            fallbackIcon = icon,
+            fallbackTint = tint
+        )
 
         Spacer(Modifier.width(12.dp))
 
@@ -441,9 +446,9 @@ private fun VaultEntryCard(
             )
         }
 
-        if (entry.url.isNotBlank()) {
+        if (canOpen) {
             IconButton(onClick = onOpenUrl) {
-                Icon(Icons.Default.OpenInNew, contentDescription = "Linki Aç", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(Icons.Default.OpenInNew, contentDescription = "Uygulamayı veya Linki Aç", tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         IconButton(onClick = onCopyPrimary) {

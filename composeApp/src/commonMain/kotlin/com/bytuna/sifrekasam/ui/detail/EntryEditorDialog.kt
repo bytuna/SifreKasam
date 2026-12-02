@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Visibility
@@ -30,6 +31,8 @@ import androidx.compose.ui.window.Dialog
 import com.bytuna.sifrekasam.crypto.PasswordGenerator
 import com.bytuna.sifrekasam.model.EntryCategory
 import com.bytuna.sifrekasam.model.VaultEntry
+import com.bytuna.sifrekasam.platform.PlatformSecurity
+import com.bytuna.sifrekasam.ui.components.BrandIconCatalog
 import com.bytuna.sifrekasam.ui.theme.KasaColors
 
 @Composable
@@ -84,6 +87,34 @@ fun EntryEditorDialog(
                         fontWeight = FontWeight.Bold
                     )
                     Row {
+                        val previewEntry = remember(category, title, bankName, url) {
+                            VaultEntry(
+                                id = initialEntry?.id ?: "",
+                                category = category,
+                                title = title,
+                                bankName = bankName,
+                                url = url,
+                                createdAt = 0L,
+                                updatedAt = 0L
+                            )
+                        }
+                        val matchedBrand = remember(previewEntry) { BrandIconCatalog.resolve(previewEntry) }
+                        if (url.isNotBlank() || matchedBrand != null) {
+                            IconButton(
+                                onClick = {
+                                    PlatformSecurity.openAppOrUrl(
+                                        packageNames = matchedBrand?.androidPackages ?: emptyList(),
+                                        fallbackUrl = url.ifBlank { matchedBrand?.fallbackUrl.orEmpty() }
+                                    )
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.OpenInNew,
+                                    contentDescription = "Uygulamayı veya Siteyi Aç",
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        }
                         IconButton(onClick = { isFavorite = !isFavorite }) {
                             Icon(
                                 imageVector = if (isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
