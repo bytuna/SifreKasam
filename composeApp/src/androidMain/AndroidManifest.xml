@@ -30,6 +30,7 @@
         <package android:name="com.albarakaturk.mobil" />
         <package android:name="com.turkiyefinans.mobil" />
         <package android:name="com.mobillium.papara" />
+        <package android:name="com.gsplus.GSPlus" />
         <package android:name="com.instagram.android" />
         <package android:name="com.twitter.android" />
         <package android:name="com.google.android.youtube" />

@@ -36,6 +36,7 @@ import sifrekasam.composeapp.generated.resources.brand_facebook
 import sifrekasam.composeapp.generated.resources.brand_garanti
 import sifrekasam.composeapp.generated.resources.brand_github
 import sifrekasam.composeapp.generated.resources.brand_google
+import sifrekasam.composeapp.generated.resources.brand_gspara
 import sifrekasam.composeapp.generated.resources.brand_halkbank
 import sifrekasam.composeapp.generated.resources.brand_hepsiburada
 import sifrekasam.composeapp.generated.resources.brand_instagram
@@ -156,7 +157,7 @@ object BrandIconCatalog {
         BrandSpec(
             id = "qnb",
             displayName = "QNB Finansbank",
-            keywords = listOf("qnb", "finansbank", "cardfinans"),
+            keywords = listOf("qnb", "qnbfinansbank", "qnb finans", "finansbank", "cardfinans"),
             primaryColor = Color(0xFF5C068C),
             secondaryColor = Color(0xFF8C1D82),
             badgeText = "QNB",
@@ -239,6 +240,17 @@ object BrandIconCatalog {
             androidPackages = listOf("com.mobillium.papara"),
             fallbackUrl = "https://www.papara.com",
             drawableRes = Res.drawable.brand_papara
+        ),
+        BrandSpec(
+            id = "gspara",
+            displayName = "GS Para",
+            keywords = listOf("gs para", "gspara", "gsplus", "gs plus", "galatasaray"),
+            primaryColor = Color(0xFFA90432),
+            secondaryColor = Color(0xFFFDB912),
+            badgeText = "GS",
+            androidPackages = listOf("com.gsplus.GSPlus"),
+            fallbackUrl = "https://www.gspara.com.tr",
+            drawableRes = Res.drawable.brand_gspara
         ),
 
         // --- Sosyal Medya & İletişim ---
@@ -477,18 +489,36 @@ object BrandIconCatalog {
     )
 
     fun resolve(entry: VaultEntry): BrandSpec? {
-        val haystack = normalizeForMatch(" ${entry.title} ${entry.bankName} ${entry.url} ")
+        val raw = "${entry.title} ${entry.bankName} ${entry.url}"
+        val haystack = normalizeForMatch(raw)
         if (haystack.isBlank()) return null
-        return brands.firstOrNull { spec ->
-            spec.keywords.any { kw ->
-                val normKw = normalizeForMatch(kw)
-                if (normKw == "x") {
-                    haystack.contains(" x ") || haystack.contains("x.com")
-                } else {
-                    haystack.contains(normKw)
+
+        val tokens = haystack.split(Regex("[^a-z0-9]+")).filter { it.isNotEmpty() }
+
+        var bestBrand: BrandSpec? = null
+        var bestScore = 0
+
+        for (spec in brands) {
+            var specScore = 0
+            for (kw in spec.keywords) {
+                val normKw = normalizeForMatch(kw).trim()
+                if (normKw.isEmpty()) continue
+
+                val score = when {
+                    !normKw.contains(" ") && tokens.any { it == normKw } -> 100 + normKw.length
+                    Regex("(^|[^a-z0-9])${Regex.escape(normKw)}([^a-z0-9]|$)").containsMatchIn(haystack) ->
+                        90 + normKw.length
+                    normKw.length >= 4 && haystack.contains(normKw) -> 50 + normKw.length
+                    else -> 0
                 }
+                if (score > specScore) specScore = score
+            }
+            if (specScore > bestScore) {
+                bestScore = specScore
+                bestBrand = spec
             }
         }
+        return bestBrand
     }
 
     private fun normalizeForMatch(input: String): String = input.lowercase()
