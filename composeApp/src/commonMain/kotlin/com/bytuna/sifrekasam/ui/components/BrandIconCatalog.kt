@@ -161,7 +161,7 @@ object BrandIconCatalog {
             primaryColor = Color(0xFF5C068C),
             secondaryColor = Color(0xFF8C1D82),
             badgeText = "QNB",
-            androidPackages = listOf("com.qnbfinansbank.gsbanking", "com.finansbank.mobile.cepsube"),
+            androidPackages = listOf("com.finansbank.mobile.cepsube"),
             fallbackUrl = "https://www.qnb.com.tr",
             drawableRes = Res.drawable.brand_qnb
         ),
@@ -244,11 +244,11 @@ object BrandIconCatalog {
         BrandSpec(
             id = "gspara",
             displayName = "GS Para",
-            keywords = listOf("gs para", "gspara", "gsplus", "gs plus", "galatasaray"),
+            keywords = listOf("gs para", "gspara", "galatasaray"),
             primaryColor = Color(0xFFA90432),
             secondaryColor = Color(0xFFFDB912),
             badgeText = "GS",
-            androidPackages = listOf("com.gsplus.GSPlus"),
+            androidPackages = listOf("com.qnbfinansbank.gsbanking"),
             fallbackUrl = "https://www.gspara.com.tr",
             drawableRes = Res.drawable.brand_gspara
         ),
